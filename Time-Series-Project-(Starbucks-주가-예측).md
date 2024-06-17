@@ -122,6 +122,9 @@ SBUX 주가의 20일 이동 평균을 bias에 민감하지 않도록 평균값�
 > [마지막 그래프의 빨간선 상단 시기]  
 > 단기 이동 평균선(SMA1)이 장기 이동 평균선(SMA2)을 아래에서 위로 교차할 때 발생하는 골든 크로스 시기에 이를 팔아야한다.   
 
+
+---
+
 ### 예측 진행  
 - 최근 1년의 데이터만 가져와서 예측을 진행해보고자 한다.
 
@@ -201,7 +204,7 @@ SBUX 주가의 20일 이동 평균을 bias에 민감하지 않도록 평균값�
   > 해당 그래프를 통해 현재 모델은 정상성을 띄고 있는 모델임을 알 수 있다.  
 
 - y_test 주기로 예측 진행  
-<img src="https://github.com/SOYOUNGdev/project_deep_learning/assets/115638411/3bf79131-8adc-48fd-9a24-fd19bfec3f40" width="300px">  
+<img src="https://github.com/SOYOUNGdev/project_deep_learning/assets/115638411/3bf79131-8adc-48fd-9a24-fd19bfec3f40" width="150px">  
 <br><br>
 
 - 신뢰구간과 예측값 확인  
@@ -214,7 +217,7 @@ SBUX 주가의 20일 이동 평균을 bias에 민감하지 않도록 평균값�
 <br>
 
 - 한 스텝씩 예측하는 함수  
-<img src="https://github.com/SOYOUNGdev/project_deep_learning/assets/115638411/86bce72f-cc02-4e43-a4b4-a91453c9998b" width="600px">  
+<img src="https://github.com/SOYOUNGdev/project_deep_learning/assets/115638411/86bce72f-cc02-4e43-a4b4-a91453c9998b" width="400px">  
 
 - 예측 그래프 시각화
 <img src="https://github.com/SOYOUNGdev/project_deep_learning/assets/115638411/a7b14840-51b1-4b27-8d78-82e1b1122c15" width="600px">  
@@ -227,5 +230,52 @@ SBUX 주가의 20일 이동 평균을 bias에 민감하지 않도록 평균값�
 - 해당 모델은 예측을 잘 수행하였지만, 실제 데이터와 모델의 예측값을 비교하여 잔차를 파악하는 모델로, 실제 예측을 한다기 보다는 모델 평가 정도에 불가하다.  
 - 따라서 prophet을 사용해서 딥러닝을 진행한 모델로 실제 예측을 진행해보고자 한다.
 
+---
 
+### 딥러닝 진행 (Prophet 이용)
 
+#### 1. 2018-01-01 이후의 데이터 불러온 뒤, Date컬럼 -> ds / SBUX컬럼 -> y로 변경  
+<img src="https://github.com/SOYOUNGdev/project_deep_learning/assets/115638411/08ffe72f-dcf6-4032-a6a4-1f4bfad01c24" width="600px">  
+
+#### 2. 앞에서부터 80% 가져와서 훈련데이터 프레임으로 만들고, make_future_dataframe 메소드 이용하여 미래 예측  
+
+<img src="https://github.com/SOYOUNGdev/project_deep_learning/assets/115638411/d7ee39f7-1bb4-46cc-bd89-0928f21640c0" width="600px"><br>  
+
+- 오늘 주가와 예측한 주가 일치 정도 확인해보기
+<img src="https://github.com/SOYOUNGdev/project_deep_learning/assets/115638411/5242c9aa-e4f7-4322-ace9-1351e0f1f3b7" width="400px"> 
+<img src="https://github.com/SOYOUNGdev/project_deep_learning/assets/115638411/a7fdca45-29aa-40ef-9ae4-37d0725a2b21" width="300px"> 
+
+> 예측값: 79.2, 실제값: 79.6으로 비슷하게 예측한 것을 확인했다.
+
+#### 3. 파라미터들을 설정하고, 각 요소들의 모든 조합을 이용해 모델 교차검증을 진행한다.  
+<img src="https://github.com/SOYOUNGdev/project_deep_learning/assets/115638411/ab06561e-d7e7-47b5-8a31-5d5e263e39db" width="600px">  
+
+- mape 수치로 정렬하여 해당 파라미터들을 확인   
+<img src="https://github.com/SOYOUNGdev/project_deep_learning/assets/115638411/0c40072d-fca0-43de-942c-6dab45e99cde" width="600px">  
+
+- mape 수치가 가장 낮은 첫번째 파라미터들을 이용해 예측 진행  
+<img src="https://github.com/SOYOUNGdev/project_deep_learning/assets/115638411/f688f35c-1ecf-4c96-bb03-3197ed747d95" width="600px"> 
+
+#### 4. 예측된 결과로 시각화  
+<img src="https://github.com/SOYOUNGdev/project_deep_learning/assets/115638411/67b8368d-19bf-4fbf-bb57-06b52923ebb9" width="800px">
+
+- 신뢰 구간까지 함께 보기  
+<img src="https://github.com/SOYOUNGdev/project_deep_learning/assets/115638411/cfe64f50-0e9b-4281-bc60-db54ea99f02d" width="800px">
+
+-  plot_components() 메소드를 통한 추세 그래프 시각화  
+<img src="https://github.com/SOYOUNGdev/project_deep_learning/assets/115638411/775a3eef-089d-4270-908f-2d1539412b3f" width="800px">  
+
+-  plot_components() 메소드를 통한 연간 계절성 그래프 시각화  
+<img src="https://github.com/SOYOUNGdev/project_deep_learning/assets/115638411/797d5ef7-96ac-406c-84f4-ee8816e7c921" width="800px">  
+
+-  plot_components() 메소드를 통한 주간 계절성 그래프 시각화  
+<img src="https://github.com/SOYOUNGdev/project_deep_learning/assets/115638411/9c919636-f66f-4d57-90da-811fee76d70c" width="800px"> 
+
+### 📍 예측 결과 분석
+- 2018년부터 현재까지의 스타벅스 주식을 통해 향후 1년간의 주가를 예측해보았다.
+- 코로나19로 인해 갑작스럽게 감소했던 2020년 상반기와 중동전쟁으로 인한 불매 운동으로 갑작스레 감소한 최근 2024년 상반기를 제외하고는
+  대부분 신뢰구간안에 실제값이 들어가 있는 모델이 학습되었다.
+- 해당 모델로 향후 1년의 주가를 예측해보니, 조금의 상승과 하강을 반복하지만 전체적으로는 소폭 감소하는 것으로 나타났다.
+- Prophet 모델의 예측 결과를 구성하는 여러 요소들을 시각화하는 기능을 제공하는 plot_components() 메소드를 통해 추세(Trend), 연간 계절적 패턴(Yearly Seasonality), 주간 계절적 패턴(Weekly Seasonality)을 시각화하였다.
+  > 시각화 그래프를 분석한 결과, 전체적으로 별 다른 추세를 나타나는 데이터가 아니며, 우연 변동 시계열임을 확인할 수 있었으며  
+  > 향후 1년의 주가는 소폭 하락할 것이라 예상되지만 7월의 어느 수요일에 사고 12월의 어느 토요일에 파는 것이 가장 희망이 있어보인다. 
