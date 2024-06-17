@@ -21,7 +21,7 @@
 #### 3. 수익률 계산
 <img src="https://github.com/SOYOUNGdev/project_deep_learning/assets/115638411/e2d33982-d8f8-4df7-8398-8e689dcbd942" width="600px"> 
 
-- 현재 시점에서 다음날을 통해 현재의 수익률을 계산하기 위해 shift를 사용, 계산하게 편하게 수를 낮춰주며 분포도 정규분포에 가깝게 맞춰주는 log를 사용하였다.
+- 현재 시점에서 다음날을 통해 현재의 수익률을 계산하기 위해 shift를 사용, 계산하기 편하게 수를 낮춰주며 정규분포에 가까운 형태를 띄게해주는 log를 취하였다.
 
 #### 3-1. 수익률 시각화  
 <img src="https://github.com/SOYOUNGdev/project_deep_learning/assets/115638411/1bb162f7-681d-4503-9e67-304f3e96307d" width="600px">
