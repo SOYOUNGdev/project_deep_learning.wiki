@@ -192,7 +192,7 @@ SBUX 주가의 20일 이동 평균을 bias에 민감하지 않도록 평균값�
   > 몇 부분의 수익률이 매우 높거나 낮은 곳이 있을 것으로 보인다.   
 
 - 위의 summary에 관한 시각화 진행
-<img src="https://github.com/SOYOUNGdev/project_deep_learning/assets/115638411/eb237a05-d66d-4f43-b5d0-1ab937cd876d" width="600px">  
+<img src="https://github.com/SOYOUNGdev/project_deep_learning/assets/115638411/eb237a05-d66d-4f43-b5d0-1ab937cd876d" width="800px">  
 
 #### 그래프 분석
 - 잔차 그래프: 잔차의 분산이 확 오른 부분이 있지만, 대부분 일정한 분산을 지니고 있다.
