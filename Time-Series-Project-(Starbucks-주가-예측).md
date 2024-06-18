@@ -146,6 +146,7 @@ SBUX 주가의 20일 이동 평균을 bias에 민감하지 않도록 평균값�
 #### 결과
 - 차분한 뒤의 그래프가 첫번째 이후로 급격히 0에 수렴하며,  
 대부분의 수치가 범위내에 들어가는 것으로 보아 1차 차분 후에 분포가 일정하며 정상성을 보인다는 것을 확인할 수 있었다. 
+- 우연변동 시계열임에도 약간의 계절성과 비슷한 물 패턴을 보인다는 것을 확인할 수 있었다.
 
 #### 3. ARIMA 모델을 사용한 모델 평가(acf, pacf를 통해 찾은 차분회수 이용)     
 - 1차 차분 후, 정상성을 띄는 것을 확인했으므로 d=1로 두고 fit과 예측을 진행했다.
@@ -198,7 +199,6 @@ SBUX 주가의 20일 이동 평균을 bias에 민감하지 않도록 평균값�
 - 잔차 그래프: 잔차의 분산이 확 오른 부분이 있지만, 대부분 일정한 분산을 지니고 있다.
 - 정규 분포 그래프에 비해서 현재 데이터가 더 첨도가 높다.
 - Noraml Q-Q plot 그래프를 살펴보면, fat-tail이 나타나는 부분은 크게 없는 것으로 보인다.  
-  > 현재 모델의 분포 그래프와 정규 분포 그래프를 비교해보면, 왼편과 오른편에서 현재 모델과 정규 분포 그래프의 모델의 차이가 별로 없어서로 보인다.
 - 자기상관 그래프를 보면, 첫번째 이후 급격히 0에 가까워지며, 범위에서 벗어나는 부분이 거의 없는 것을 볼 수 있다.  
   > 해당 그래프를 통해 현재 모델은 정상성을 띄고 있는 모델임을 알 수 있다.  
 
@@ -241,7 +241,7 @@ SBUX 주가의 20일 이동 평균을 bias에 민감하지 않도록 평균값�
 <img src="https://github.com/SOYOUNGdev/project_deep_learning/assets/115638411/d7ee39f7-1bb4-46cc-bd89-0928f21640c0" width="600px"><br>  
 
 - 오늘 주가와 예측한 주가 일치 정도 확인해보기
-<img src="https://github.com/SOYOUNGdev/project_deep_learning/assets/115638411/5242c9aa-e4f7-4322-ace9-1351e0f1f3b7" width="400px"> 
+<img src="https://github.com/SOYOUNGdev/project_deep_learning/assets/115638411/31347774-7b00-4523-8d4b-4aead4da6c82" width="400px"> 
 <img src="https://github.com/SOYOUNGdev/project_deep_learning/assets/115638411/a7fdca45-29aa-40ef-9ae4-37d0725a2b21" width="300px"> 
 
 > 예측값: 79.2, 실제값: 79.6으로 비슷하게 예측한 것을 확인했다.
