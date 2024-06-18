@@ -73,7 +73,7 @@
 
 - 코로나19로 인한 매출 감소에 대한 기사  
 <img src="https://github.com/SOYOUNGdev/project_deep_learning/assets/115638411/42417699-c2cf-4ba6-8c3c-b3e7fb21d5a3" width="600px">
-<img src="https://github.com/SOYOUNGdev/project_deep_learning/assets/115638411/22415f5c-c779-4aeb-a49b-d483f51bb001" width="600px">
+<img src="https://github.com/SOYOUNGdev/project_deep_learning/assets/115638411/5cfa59a2-171d-4bc8-a8ae-74db6709d956" width="600px">
 <br><br>
 
 - 회복하는 과정의 기사  
