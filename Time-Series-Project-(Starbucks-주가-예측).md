@@ -91,10 +91,10 @@
 <img src="https://github.com/SOYOUNGdev/project_deep_learning/assets/115638411/2a285e2f-891f-45b6-92bb-4663e6d4df27" width="600px">  
 
 - 해당 이동 평균값 시각화하기  
-<img src="https://github.com/SOYOUNGdev/project_deep_learning/assets/115638411/81b3f804-f742-43aa-ae5d-e18786a7d31b" width="600px">  
+<img src="https://github.com/SOYOUNGdev/project_deep_learning/assets/115638411/81b3f804-f742-43aa-ae5d-e18786a7d31b" width="800px">  
 
 - 차분한 뒤 시각화하기
-<img src="https://github.com/SOYOUNGdev/project_deep_learning/assets/115638411/5e1055d8-1a3e-4d35-ad8c-5142c3fb4f88" width="600px">  
+<img src="https://github.com/SOYOUNGdev/project_deep_learning/assets/115638411/5e1055d8-1a3e-4d35-ad8c-5142c3fb4f88" width="800px">  
 
 #### 결과  
 - <상단 그래프>  
@@ -108,10 +108,10 @@ SBUX 주가의 20일 이동 평균을 bias에 민감하지 않도록 평균값�
 
 #### 8. SMA 이용하여 단기/장기 이동 평균 그래프 시각화  
 - 1달 영업일을 21일로 가정, 1년 영업일을 252일로 가정
-<img src="https://github.com/SOYOUNGdev/project_deep_learning/assets/115638411/26546a44-142e-42f0-98d2-5adc36a2d9e2" width="600px">  
+<img src="https://github.com/SOYOUNGdev/project_deep_learning/assets/115638411/26546a44-142e-42f0-98d2-5adc36a2d9e2" width="800px">  
 
 - 골든 크로스와 데드 크로스가 표시된 시각화 그래프  
-<img src="https://github.com/SOYOUNGdev/project_deep_learning/assets/115638411/ec8f2d79-d000-438a-ae2e-18057d7abd46" width="600px">  
+<img src="https://github.com/SOYOUNGdev/project_deep_learning/assets/115638411/ec8f2d79-d000-438a-ae2e-18057d7abd46" width="800px">  
 
 #### 결과
 - 일정 기간동안의 가격의 평균을 나타내는 보조지표인 SMA(Simple Moving Average)을 이용하여 단기(21일)와 장기(252일) 이동 평균 그래프를 시각화하였다.  
