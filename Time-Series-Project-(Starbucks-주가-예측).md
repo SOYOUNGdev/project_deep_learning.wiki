@@ -163,7 +163,7 @@ SBUX 주가의 20일 이동 평균을 bias에 민감하지 않도록 평균값�
 > d=1: 1차 차분을 수행하여 데이터의 정상성을 유지합니다.  
 > q=21: 21차 이동 평균 항을 포함하여 이전 21개의 오차 항이 현재 값에 영향을 미친다.
 
-#### 4. ARIMA 모델을 사용한 모델 평가(ndiff를 통해 찾은 차분회수 이용)  
+#### 4. ARIMA 모델을 사용한 모델 평가(정상성 검정 이용)  
 - 적절한 차분회수 찾기  
 <img src="https://github.com/SOYOUNGdev/project_deep_learning/assets/115638411/8ff0392c-0530-46b9-807f-95ebd05a0c8b" width="600px">  
 
