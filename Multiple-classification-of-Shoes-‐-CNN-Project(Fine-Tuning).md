@@ -26,7 +26,7 @@
 
 ---
 
-<img src="https://github.com/SOYOUNGdev/project_deep_learning/assets/115638411/39a22d5e-7163-4a9c-8fdc-64ce6718a1e7" width="800px">
+<img src="https://github.com/user-attachments/assets/9514d9a3-5119-4186-90eb-6f5ea40a742c" width="800px">
 
 ---
 
